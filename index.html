@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>666</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #005f73, #0a9396, #94d2bd);
+    font-family: 'Cairo', sans-serif;
+    color: #001219;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    direction: rtl;
+    user-select: none;
+    flex-direction: column;
+  }
+  .mirror-container {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    width: 420px;
+    padding: 35px 40px;
+    box-shadow:
+      0 0 30px #52b69a,
+      inset 0 0 100px #a7c4bc;
+    text-align: center;
+    transform: rotate(90deg);
+    transform-origin: center center;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-weight: 700;
+    margin-bottom: 30px;
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    color: #05668d;
+    text-shadow: 0 0 15px #48cae4;
+  }
+  .info {
+    font-size: 1.6rem;
+    margin: 22px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #48cae4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .label {
+    font-weight: 700;
+    color: #05668d;
+    min-width: 140px;
+    text-align: right;
+  }
+  .value {
+    font-weight: 600;
+    color: #0077b6;
+    min-width: 160px;
+    text-align: left;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background-color: #05668d;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+  }
+  button:hover {
+    background-color: #048abf;
+  }
+  @media (max-width: 460px) {
+    .mirror-container {
+      width: 90vw;
+      padding: 30px 25px;
+    }
+    h1 {
+      font-size: 2.2rem;
+    }
+    .info {
+      font-size: 1.3rem;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 10px;
+    }
+    .label, .value {
+      min-width: auto;
+      width: 100%;
+      text-align: right;
+      margin-bottom: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="mirror-container">
+    <h1>666</h1>
+    <div class="info">
+      <span class="label">الوقت الحالي:</span>
+      <span id="time" class="value">--:--:--</span>
+    </div>
+    <div class="info">
+      <span class="label">درجة الحرارة:</span>
+      <span id="temperature" class="value">-- °م</span>
+    </div>
+    <div class="info">
+      <span class="label">نبض القلب:</span>
+      <span id="heartRate" class="value">-- نبضة/دقيقة</span>
+    </div>
+    <div class="info">
+      <span class="label">حالة الطقس:</span>
+      <span id="weather" class="value">جاري التحديث...</span>
+    </div>
+  </div>
+
+  <button id="toggleAudio">تشغيل تلاوات عبدالباسط عبدالصمد</button>
+
+  <audio id="quranAudio"></audio>
+
+<script>
+  // تحديث الوقت بتوقيت السعودية (UTC+3)
+  function updateTime() {
+    const nowUTC = new Date(new Date().toUTCString().slice(0, -4));
+    nowUTC.setHours(nowUTC.getHours() + 3);
+    const hours = String(nowUTC.getHours()).padStart(2, '0');
+    const minutes = String(nowUTC.getMinutes()).padStart(2, '0');
+    const seconds = String(nowUTC.getSeconds()).padStart(2, '0');
+    document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  // محاكاة درجة الحرارة
+  function updateTemperature() {
+    const temp = (20 + Math.random() * 10).toFixed(1);
+    document.getElementById('temperature').textContent = `${temp} °م`;
+  }
+  setInterval(updateTemperature, 8000);
+  updateTemperature();
+
+  // محاكاة نبض القلب
+  function updateHeartRate() {
+    const hr = Math.floor(60 + Math.random() * 40);
+    document.getElementById('heartRate').textContent = `${hr} نبضة/دقيقة`;
+  }
+  setInterval(updateHeartRate, 4500);
+  updateHeartRate();
+
+  // محاكاة الطقس
+  const weatherSamples = [
+    'صافي',
+    'غائم جزئي',
+    'ممطر',
+    'مشمس',
+    'رياح خفيفة',
+    'عاصفة رملية',
+  ];
+  function updateWeatherSim() {
+    const desc = weatherSamples[Math.floor(Math.random() * weatherSamples.length)];
+    const temp = (20 + Math.random() * 10).toFixed(1);
+    document.getElementById('weather').textContent = `${desc}، ${temp} °م`;
+  }
+  setInterval(updateWeatherSim, 16000);
+  updateWeatherSim();
+
+  // روابط سور طويلة بصوت عبدالباسط عبدالصمد
+  const quranRecitations = [
+    "https://download.quranicaudio.com/quran/abdul_basit_murattal/002.mp3", // سورة البقرة
+    "https://download.quranicaudio.com/quran/abdul_basit_murattal/018.mp3", // سورة الكهف
+    "https://download.quranicaudio.com/quran/abdul_basit_murattal/036.mp3", // سورة يس
+    "https://download.quranicaudio.com/quran/abdul_basit_murattal/112.mp3"  // سورة الإخلاص
+  ];
+
+  const audio = document.getElementById('quranAudio');
+  const btn = document.getElementById('toggleAudio');
+  let isPlaying = false;
+  let currentIndex = 0;
+
+  function playNext() {
+    audio.src = quranRecitations[currentIndex];
+    audio.play();
+    currentIndex = (currentIndex + 1) % quranRecitations.length;
+  }
+
+  btn.addEventListener('click', () => {
+    if (isPlaying) {
+      audio.pause();
+      btn.textContent = 'تشغيل ';
+    } else {
+      playNext();
+      btn.textContent = 'أيقاف ';
+    }
+    isPlaying = !isPlaying;
+  });
+
+  audio.addEventListener('ended', () => {
+    if (isPlaying) {
+      playNext();
+    }
+  });
+</script>
+</body>
+</html>
